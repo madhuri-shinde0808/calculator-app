@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 
 function App() {
   const [input, setInput] = useState("");
@@ -17,29 +18,26 @@ function App() {
     }
   };
 
+  const buttons = [
+    "C", "1", "2",
+    "+", "3", "4",
+    "-", "5", "6",
+    "*", "7", "8",
+    "/", "=", "9",
+    "0", "."
+  ];
+
   return (
-    <div>
-      <input type="text" value={input} readOnly />
+    <div className="container">
+      <input type="text" value={input} readOnly className="display" />
 
-      <button onClick={() => handleClick("1")}>1</button>
-      <button onClick={() => handleClick("2")}>2</button>
-      <button onClick={() => handleClick("3")}>3</button>
-      <button onClick={() => handleClick("+")}>+</button>
-
-      <button onClick={() => handleClick("4")}>4</button>
-      <button onClick={() => handleClick("5")}>5</button>
-      <button onClick={() => handleClick("6")}>6</button>
-      <button onClick={() => handleClick("-")}>-</button>
-
-      <button onClick={() => handleClick("7")}>7</button>
-      <button onClick={() => handleClick("8")}>8</button>
-      <button onClick={() => handleClick("9")}>9</button>
-      <button onClick={() => handleClick("*")}>*</button>
-
-      <button onClick={() => handleClick("C")}>C</button>
-      <button onClick={() => handleClick("0")}>0</button>
-      <button onClick={() => handleClick("=")}>=</button>
-      <button onClick={() => handleClick("/")}>/</button>
+      <div className="grid">
+        {buttons.map((btn, index) => (
+          <button key={index} onClick={() => handleClick(btn)}>
+            {btn}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
